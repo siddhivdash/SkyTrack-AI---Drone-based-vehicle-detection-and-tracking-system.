@@ -10,9 +10,9 @@ SkyTrack AI turns raw drone video into traffic intelligence. It detects vehicles
 ![ByteTrack](https://img.shields.io/badge/ByteTrack-tracking-2E7D32?style=flat-square)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 
-> Team project at SRMIST, Kattankulathur, built with Kushagra Chauhan, Utsav Majumdar and K. Sornalakshmi.
 
-![Vehicle detections on validation images](assets/val_batch0_pred.jpg)
+
+![Vehicle detections on validation images](runs/detect/val/val_batch0_pred.jpg)
 
 ## Results
 
@@ -29,7 +29,7 @@ YOLOv8n trained on aerial footage (single class: `vehicle`), about 120 epochs, e
 
 mAP@0.5:0.95 is much lower than mAP@0.5 because the stricter IoU thresholds are hard on tiny, tightly packed vehicles seen from the air.
 
-![Training curves: mAP50 and mAP50-95 over epochs](assets/map_curves.png)
+![Training curves:](runs/detect/val/BoxF1_curve.png)
 
 ### Traffic analytics on a sample clip
 
@@ -47,7 +47,7 @@ Output of the full pipeline on one dark, rainy drone clip:
 
 The speed heatmap shows where vehicles slowed down. Low-speed zones mark congestion, high-speed zones mark free flow.
 
-![Speed heatmap](assets/speed_heatmap.png)
+![Speed heatmap](phase4/outputs/traffic_heatmap.png)
 
 > Speed uses an approximate pixels-per-meter scale, so absolute speeds are estimates. See [Limitations](#limitations).
 
